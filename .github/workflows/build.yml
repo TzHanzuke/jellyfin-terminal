@@ -26,8 +26,8 @@ jobs:
           TFM=net10.0
           case "$VER" in 10.11.*) TFM=net9.0 ;; esac
           sed -i "s|<Nullable>|<TargetFramework>$TFM</TargetFramework><Nullable>|" Jellyfin.Plugin.Terminal.csproj
-          dotnet publish Jellyfin.Plugin.Terminal.csproj -c Release -p:JellyfinVersion=$VER -o out
           sed -i 's/new(_ =>/new(state =>/' TerminalController.cs
+          dotnet publish Jellyfin.Plugin.Terminal.csproj -c Release -p:JellyfinVersion=$VER -o out
           zip -j ../terminal.zip out/Jellyfin.Plugin.Terminal.dll
           cd ..
           TAG=v$GITHUB_RUN_NUMBER
