@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "7d3b1c52-9a44-4f0e-b6f1-2c8e5a9d4e10",
+    "name": "Terminal",
+    "description": "Terminal web",
+    "overview": "Terminal web",
+    "owner": "perso",
+    "category": "General",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/TzHanzuke/jellyfin-terminal/releases/download/v4/terminal.zip",
+        "checksum": "03f6c073fe82a136dfa5eec8fff65116",
+        "timestamp": "2026-12-23T23:05:21Z"
+      }
+    ]
+  }
+]
