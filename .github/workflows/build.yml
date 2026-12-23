@@ -23,11 +23,10 @@ jobs:
       - run: |
           unzip jellyfin-terminal.zip
           cd jellyfin-terminal
-          case "$VER" in 10.11.*) TFM=net9.0 ;; *) TFM=net10.0 ;; esac
-          CDN=https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0
-          curl -fsSL $CDN/lib/xterm.js -o Web/xterm.js
-          curl -fsSL $CDN/css/xterm.css -o Web/xterm.css
-          dotnet publish Jellyfin.Plugin.Terminal.csproj -c Release -p:TargetFramework=$TFM -p:JellyfinVersion=$VER -o out
+          TFM=net10.0
+          case "$VER" in 10.11.*) TFM=net9.0 ;; esac
+          sed -i "s|<Nullable>|<TargetFramework>$TFM</TargetFramework><Nullable>|" Jellyfin.Plugin.Terminal.csproj
+          dotnet publish Jellyfin.Plugin.Terminal.csproj -c Release -p:JellyfinVersion=$VER -o out
           zip -j ../terminal.zip out/Jellyfin.Plugin.Terminal.dll
           cd ..
           TAG=v$GITHUB_RUN_NUMBER
