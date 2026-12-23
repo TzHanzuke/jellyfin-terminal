@@ -8,6 +8,8 @@ I have no idea what the code does; I just had a sudden idea, asked Claude to set
 
 The only thing I know is that it opens a terminal as the Jellyfin user, just a little `su` into `systemctl start`, and you’re good to go.
 
-The kinds of ideas that pop into your head at 3 a.m. when you can't sleep 
+The kinds of ideas that pop into your head at 3 a.m. when you can't sleep
+
+I'll just keep here in case...
 
 https://raw.githubusercontent.com/TzHanzuke/jellyfin-terminal/refs/heads/main/manifest.json
