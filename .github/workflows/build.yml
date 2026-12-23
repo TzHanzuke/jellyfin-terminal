@@ -27,11 +27,14 @@ jobs:
           case "$VER" in 10.11.*) TFM=net9.0 ;; esac
           sed -i "s|<Nullable>|<TargetFramework>$TFM</TargetFramework><Nullable>|" Jellyfin.Plugin.Terminal.csproj
           sed -i 's/new(_ =>/new(state =>/' TerminalController.cs
+          curl -fsSL https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js -o Web/xterm.js
+          curl -fsSL https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css -o Web/xterm.css
+          sed -i 's/>1.0.0.0</>1.0.0.1</' Jellyfin.Plugin.Terminal.csproj
           dotnet publish Jellyfin.Plugin.Terminal.csproj -c Release -p:JellyfinVersion=$VER -o out
           zip -j ../terminal.zip out/Jellyfin.Plugin.Terminal.dll
           cd ..
           TAG=v$GITHUB_RUN_NUMBER
           URL=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/terminal.zip
           MD5=$(md5sum terminal.zip | cut -d' ' -f1)
-          jq -n --arg url "$URL" --arg md5 "$MD5" --arg abi "$VER.0" --arg date "$(date -u +%FT%TZ)" '[{guid:"7d3b1c52-9a44-4f0e-b6f1-2c8e5a9d4e10", name:"Terminal", description:"Terminal web", overview:"Terminal web", owner:"perso", category:"General", versions:[{version:"1.0.0.0", changelog:"", targetAbi:$abi, sourceUrl:$url, checksum:$md5, timestamp:$date}]}]' > manifest.json
+          jq -n --arg url "$URL" --arg md5 "$MD5" --arg abi "$VER.0" --arg date "$(date -u +%FT%TZ)" '[{guid:"7d3b1c52-9a44-4f0e-b6f1-2c8e5a9d4e10", name:"Terminal", description:"Terminal web", overview:"Terminal web", owner:"perso", category:"General", versions:[{version:"1.0.0.1", changelog:"", targetAbi:$abi, sourceUrl:$url, checksum:$md5, timestamp:$date}]}]' > manifest.json
           gh release create $TAG terminal.zip manifest.json --title $TAG --notes build
